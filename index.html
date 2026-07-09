@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TimeTrack | Учет рабочего времени</title>
+    <meta
+      name="description"
+      content="Система учета рабочего времени сотрудников для Windows 10/11: активность, простои, отчеты и синхронизация."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="TimeTrack">
+        <span class="brand-mark">T</span>
+        <span>TimeTrack</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#features">Функции</a>
+        <a href="#roles">Роли</a>
+        <a href="#reports">Отчеты</a>
+        <a href="#security">Безопасность</a>
+      </nav>
+      <a class="topbar-action" href="#contact">Демо</a>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-visual" aria-hidden="true">
+          <div class="screen">
+            <div class="screen-head">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="dashboard-grid">
+              <div class="metric primary">
+                <small>Сегодня</small>
+                <strong>7ч 42м</strong>
+                <span>активного времени</span>
+              </div>
+              <div class="metric">
+                <small>Простой</small>
+                <strong>18м</strong>
+                <span>за день</span>
+              </div>
+              <div class="timeline">
+                <i style="--w: 82%"></i>
+                <i style="--w: 55%"></i>
+                <i style="--w: 68%"></i>
+                <i style="--w: 40%"></i>
+              </div>
+              <div class="activity">
+                <span class="dot active"></span>
+                <span>Сотрудник онлайн</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">Windows 10/11 • SQLite • HTTPS</p>
+          <h1>Система учета рабочего времени сотрудников</h1>
+          <p>
+            Фоновое приложение фиксирует начало работы, активность, простои,
+            приложения, окна и формирует понятные отчеты для сотрудников и
+            руководителей.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#features">Посмотреть функции</a>
+            <a class="button secondary" href="#reports">Форматы отчетов</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-heading">
+          <p class="eyebrow">Возможности</p>
+          <h2>Автоматический учет без ручных отметок</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="icon">01</span>
+            <h3>Автозапуск и трей</h3>
+            <p>Приложение запускается при входе в Windows и работает в фоне.</p>
+          </article>
+          <article class="feature-card">
+            <span class="icon">02</span>
+            <h3>Активность</h3>
+            <p>Учитывает действия мыши и клавиатуры, а также периоды простоя.</p>
+          </article>
+          <article class="feature-card">
+            <span class="icon">03</span>
+            <h3>События системы</h3>
+            <p>Фиксирует включение, выключение, сон и выход из учетной записи.</p>
+          </article>
+          <article class="feature-card">
+            <span class="icon">04</span>
+            <h3>Окна и сайты</h3>
+            <p>Показывает активные приложения, заголовки окон и посещенные сайты.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="split-section" id="roles">
+        <div>
+          <p class="eyebrow">Роли</p>
+          <h2>Разные права для администратора и сотрудника</h2>
+          <p>
+            Администратор управляет персоналом, графиками, доступом и отчетами.
+            Сотрудник видит только собственную статистику и может сменить пароль.
+          </p>
+        </div>
+        <div class="role-list">
+          <article>
+            <h3>Администратор</h3>
+            <ul>
+              <li>Управление сотрудниками</li>
+              <li>Сброс паролей</li>
+              <li>Просмотр статистики</li>
+              <li>Настройка графиков</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Сотрудник</h3>
+            <ul>
+              <li>Личные отчеты</li>
+              <li>Статистика активности</li>
+              <li>Смена пароля</li>
+              <li>История входов</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reports" id="reports">
+        <div class="section-heading">
+          <p class="eyebrow">Отчеты</p>
+          <h2>Данные за день, неделю и месяц</h2>
+        </div>
+        <div class="report-panel">
+          <div class="report-summary">
+            <h3>Экспорт и аналитика</h3>
+            <p>
+              Система собирает данные в локальную SQLite-базу и готовит отчеты
+              для просмотра, выгрузки и последующей синхронизации с сервером.
+            </p>
+          </div>
+          <div class="formats" aria-label="Форматы экспорта">
+            <span>PDF</span>
+            <span>Excel</span>
+            <span>CSV</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="security" id="security">
+        <div>
+          <p class="eyebrow">Авторизация</p>
+          <h2>Контроль доступа и защита входа</h2>
+        </div>
+        <div class="security-grid">
+          <p>Индивидуальные логины и пароли для каждого сотрудника.</p>
+          <p>Хранение паролей в виде хэшей.</p>
+          <p>Журнал входов, выходов и попыток авторизации.</p>
+          <p>Временная блокировка после неудачных попыток входа.</p>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div>
+          <p class="eyebrow">Внедрение</p>
+          <h2>Готово для модульной разработки</h2>
+          <p>
+            Проект можно развивать на C#/.NET 8 или Python: клиент Windows,
+            локальная база, сервер синхронизации и установщик MSI/EXE.
+          </p>
+        </div>
+        <a class="button primary" href="mailto:admin@example.com">Запросить демо</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>TimeTrack</span>
+      <span>Система учета рабочего времени</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
