@@ -3,188 +3,206 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TimeTrack | Учет рабочего времени</title>
-    <meta
-      name="description"
-      content="Система учета рабочего времени сотрудников для Windows 10/11: активность, простои, отчеты и синхронизация."
-    />
+    <title>TimeTrack</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="topbar">
-      <a class="brand" href="#home" aria-label="TimeTrack">
-        <span class="brand-mark">T</span>
-        <span>TimeTrack</span>
-      </a>
-      <nav class="nav" aria-label="Основная навигация">
-        <a href="#features">Функции</a>
-        <a href="#roles">Роли</a>
-        <a href="#reports">Отчеты</a>
-        <a href="#security">Безопасность</a>
-      </nav>
-      <a class="topbar-action" href="#contact">Демо</a>
-    </header>
-
-    <main>
-      <section class="hero" id="home">
-        <div class="hero-visual" aria-hidden="true">
-          <div class="screen">
-            <div class="screen-head">
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-            <div class="dashboard-grid">
-              <div class="metric primary">
-                <small>Сегодня</small>
-                <strong>7ч 42м</strong>
-                <span>активного времени</span>
-              </div>
-              <div class="metric">
-                <small>Простой</small>
-                <strong>18м</strong>
-                <span>за день</span>
-              </div>
-              <div class="timeline">
-                <i style="--w: 82%"></i>
-                <i style="--w: 55%"></i>
-                <i style="--w: 68%"></i>
-                <i style="--w: 40%"></i>
-              </div>
-              <div class="activity">
-                <span class="dot active"></span>
-                <span>Сотрудник онлайн</span>
-              </div>
+    <main class="shell">
+      <section class="login-view" id="loginView">
+        <div class="login-card">
+          <div class="brand">
+            <span class="brand-mark">T</span>
+            <div>
+              <h1>TimeTrack</h1>
+              <p>Система учета рабочего времени</p>
             </div>
           </div>
-        </div>
-        <div class="hero-copy">
-          <p class="eyebrow">Windows 10/11 • SQLite • HTTPS</p>
-          <h1>Система учета рабочего времени сотрудников</h1>
-          <p>
-            Фоновое приложение фиксирует начало работы, активность, простои,
-            приложения, окна и формирует понятные отчеты для сотрудников и
-            руководителей.
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#features">Посмотреть функции</a>
-            <a class="button secondary" href="#reports">Форматы отчетов</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="features">
-        <div class="section-heading">
-          <p class="eyebrow">Возможности</p>
-          <h2>Автоматический учет без ручных отметок</h2>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <span class="icon">01</span>
-            <h3>Автозапуск и трей</h3>
-            <p>Приложение запускается при входе в Windows и работает в фоне.</p>
-          </article>
-          <article class="feature-card">
-            <span class="icon">02</span>
-            <h3>Активность</h3>
-            <p>Учитывает действия мыши и клавиатуры, а также периоды простоя.</p>
-          </article>
-          <article class="feature-card">
-            <span class="icon">03</span>
-            <h3>События системы</h3>
-            <p>Фиксирует включение, выключение, сон и выход из учетной записи.</p>
-          </article>
-          <article class="feature-card">
-            <span class="icon">04</span>
-            <h3>Окна и сайты</h3>
-            <p>Показывает активные приложения, заголовки окон и посещенные сайты.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="split-section" id="roles">
-        <div>
-          <p class="eyebrow">Роли</p>
-          <h2>Разные права для администратора и сотрудника</h2>
-          <p>
-            Администратор управляет персоналом, графиками, доступом и отчетами.
-            Сотрудник видит только собственную статистику и может сменить пароль.
-          </p>
-        </div>
-        <div class="role-list">
-          <article>
-            <h3>Администратор</h3>
-            <ul>
-              <li>Управление сотрудниками</li>
-              <li>Сброс паролей</li>
-              <li>Просмотр статистики</li>
-              <li>Настройка графиков</li>
-            </ul>
-          </article>
-          <article>
-            <h3>Сотрудник</h3>
-            <ul>
-              <li>Личные отчеты</li>
-              <li>Статистика активности</li>
-              <li>Смена пароля</li>
-              <li>История входов</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section class="section reports" id="reports">
-        <div class="section-heading">
-          <p class="eyebrow">Отчеты</p>
-          <h2>Данные за день, неделю и месяц</h2>
-        </div>
-        <div class="report-panel">
-          <div class="report-summary">
-            <h3>Экспорт и аналитика</h3>
-            <p>
-              Система собирает данные в локальную SQLite-базу и готовит отчеты
-              для просмотра, выгрузки и последующей синхронизации с сервером.
+          <form id="loginForm" class="form">
+            <label>
+              Логин
+              <input id="loginInput" autocomplete="username" required />
+            </label>
+            <label>
+              Пароль
+              <input id="passwordInput" type="password" autocomplete="current-password" required />
+            </label>
+            <button class="primary" type="submit">Войти</button>
+            <p class="hint">
+              Первый запуск: admin / admin123. Сразу смените пароль в профиле.
             </p>
-          </div>
-          <div class="formats" aria-label="Форматы экспорта">
-            <span>PDF</span>
-            <span>Excel</span>
-            <span>CSV</span>
-          </div>
+            <p class="message" id="loginMessage"></p>
+          </form>
         </div>
       </section>
 
-      <section class="security" id="security">
-        <div>
-          <p class="eyebrow">Авторизация</p>
-          <h2>Контроль доступа и защита входа</h2>
-        </div>
-        <div class="security-grid">
-          <p>Индивидуальные логины и пароли для каждого сотрудника.</p>
-          <p>Хранение паролей в виде хэшей.</p>
-          <p>Журнал входов, выходов и попыток авторизации.</p>
-          <p>Временная блокировка после неудачных попыток входа.</p>
-        </div>
-      </section>
+      <section class="app-view hidden" id="appView">
+        <aside class="sidebar">
+          <div class="brand compact">
+            <span class="brand-mark">T</span>
+            <span>TimeTrack</span>
+          </div>
+          <div class="user-box">
+            <strong id="userName"></strong>
+            <span id="userRole"></span>
+          </div>
+          <nav id="tabs" class="tabs" aria-label="Разделы приложения"></nav>
+          <button id="logoutBtn" class="ghost" type="button">Выйти</button>
+        </aside>
 
-      <section class="contact" id="contact">
-        <div>
-          <p class="eyebrow">Внедрение</p>
-          <h2>Готово для модульной разработки</h2>
-          <p>
-            Проект можно развивать на C#/.NET 8 или Python: клиент Windows,
-            локальная база, сервер синхронизации и установщик MSI/EXE.
-          </p>
-        </div>
-        <a class="button primary" href="mailto:admin@example.com">Запросить демо</a>
+        <section class="workspace">
+          <header class="workspace-head">
+            <div>
+              <p class="eyebrow" id="sectionRole"></p>
+              <h2 id="sectionTitle"></h2>
+            </div>
+            <div class="clock" id="clock"></div>
+          </header>
+
+          <div class="panel hidden" id="adminDashboard">
+            <div class="metric-grid">
+              <article><span>Сотрудники</span><strong id="metricEmployees">0</strong></article>
+              <article><span>Активные сегодня</span><strong id="metricActive">0</strong></article>
+              <article><span>Рабочее время</span><strong id="metricHours">0ч</strong></article>
+              <article><span>Простой</span><strong id="metricIdle">0м</strong></article>
+            </div>
+          </div>
+
+          <div class="panel hidden" id="employeesPanel">
+            <form id="employeeForm" class="grid-form">
+              <input name="full_name" placeholder="ФИО" required />
+              <input name="personnel_number" placeholder="Табельный номер" required />
+              <input name="position" placeholder="Должность" required />
+              <input name="department" placeholder="Отдел" required />
+              <input name="manager" placeholder="Руководитель" />
+              <input name="login" placeholder="Логин" required />
+              <input name="password" type="password" placeholder="Пароль" required />
+              <button class="primary" type="submit">Добавить сотрудника</button>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ФИО</th>
+                    <th>Таб. номер</th>
+                    <th>Отдел</th>
+                    <th>Должность</th>
+                    <th>Статус</th>
+                    <th>Действие</th>
+                  </tr>
+                </thead>
+                <tbody id="employeesTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel hidden" id="activityPanel">
+            <form id="activityForm" class="grid-form">
+              <input name="app_name" placeholder="Приложение" required />
+              <input name="window_title" placeholder="Окно" required />
+              <input name="url" placeholder="Сайт" />
+              <select name="activity_type">
+                <option value="keyboard">Клавиатура</option>
+                <option value="mouse">Мышь</option>
+                <option value="idle">Простой</option>
+              </select>
+              <button class="primary" type="submit">Записать активность</button>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Время</th>
+                    <th>Сотрудник</th>
+                    <th>Тип</th>
+                    <th>Приложение</th>
+                    <th>Окно</th>
+                    <th>Сайт</th>
+                  </tr>
+                </thead>
+                <tbody id="activityTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel hidden" id="timePanel">
+            <div class="action-row">
+              <button class="primary" id="startWorkBtn" type="button">Начать работу</button>
+              <button class="secondary" id="stopWorkBtn" type="button">Завершить работу</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Дата</th>
+                    <th>Начало</th>
+                    <th>Конец</th>
+                    <th>Минут</th>
+                    <th>Статус</th>
+                  </tr>
+                </thead>
+                <tbody id="timeTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel hidden" id="reportsPanel">
+            <div class="action-row">
+              <button class="primary" data-export="csv" type="button">Экспорт CSV</button>
+              <button class="secondary" data-export="excel" type="button">Экспорт Excel</button>
+              <button class="secondary" data-export="pdf" type="button">Экспорт PDF</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Дата</th>
+                    <th>Сотрудник</th>
+                    <th>Работа</th>
+                    <th>Простой</th>
+                    <th>Активность</th>
+                  </tr>
+                </thead>
+                <tbody id="reportsTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel hidden" id="settingsPanel">
+            <form id="settingsForm" class="settings-form">
+              <label>
+                Порог простоя, минут
+                <input name="idle_threshold_minutes" type="number" min="1" max="120" required />
+              </label>
+              <label>
+                Рабочий день начинается
+                <input name="workday_start" type="time" required />
+              </label>
+              <label>
+                Рабочий день заканчивается
+                <input name="workday_end" type="time" required />
+              </label>
+              <button class="primary" type="submit">Сохранить настройки</button>
+            </form>
+          </div>
+
+          <div class="panel hidden" id="profilePanel">
+            <form id="passwordForm" class="settings-form">
+              <label>
+                Старый пароль
+                <input name="old_password" type="password" required />
+              </label>
+              <label>
+                Новый пароль
+                <input name="new_password" type="password" minlength="6" required />
+              </label>
+              <button class="primary" type="submit">Сменить пароль</button>
+            </form>
+          </div>
+
+          <p class="toast" id="toast"></p>
+        </section>
       </section>
     </main>
-
-    <footer class="footer">
-      <span>TimeTrack</span>
-      <span>Система учета рабочего времени</span>
-    </footer>
-
     <script src="script.js"></script>
   </body>
 </html>
